@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* Dark theme (default) — matches original UI exactly */
+:root,
+.dark {
+  --background: #050814;
+  --foreground: #ededed;
+  --nv-bg: #050814;
+  --nv-bg-elevated: #0a0f1f;
+  --nv-bg-card: #0f1628;
+  --nv-surface: rgba(255, 255, 255, 0.03);
+  --nv-surface-hover: rgba(255, 255, 255, 0.06);
+  --nv-surface-strong: rgba(255, 255, 255, 0.05);
+  --nv-border: rgba(255, 255, 255, 0.1);
+  --nv-border-subtle: rgba(255, 255, 255, 0.05);
+  --nv-border-faint: rgba(255, 255, 255, 0.08);
+  --nv-text: #ffffff;
+  --nv-text-muted: rgba(255, 255, 255, 0.5);
+  --nv-text-subtle: rgba(255, 255, 255, 0.4);
+  --nv-text-secondary: rgba(255, 255, 255, 0.7);
+  --nv-text-body: rgba(255, 255, 255, 0.8);
+  --nv-text-faint: rgba(255, 255, 255, 0.45);
+  --nv-text-soft: rgba(255, 255, 255, 0.6);
+  --nv-input-bg: rgba(255, 255, 255, 0.05);
+  --nv-overlay: rgba(0, 0, 0, 0.6);
+  --nv-tooltip-bg: #0f1628;
+  --nv-tooltip-border: rgba(255, 255, 255, 0.1);
+  --nv-hero-preview-from: rgba(15, 22, 40, 0.95);
+  --nv-hero-preview-to: rgba(5, 8, 20, 0.9);
+  --nv-grid-line: rgba(255, 255, 255, 0.04);
+  --nv-chart-axis: rgba(255, 255, 255, 0.3);
+  --nv-chart-grid: rgba(255, 255, 255, 0.05);
+  --nv-nav-hover: rgba(255, 255, 255, 0.05);
+  --nv-shadow-card: 0 12px 40px rgba(0, 0, 0, 0.35);
+  --nv-shadow-stat: 0 12px 40px rgba(79, 142, 247, 0.12);
+}
+
+/* Light theme */
+.light {
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+  --nv-bg: #f1f5f9;
+  --nv-bg-elevated: #ffffff;
+  --nv-bg-card: #ffffff;
+  --nv-surface: rgba(255, 255, 255, 0.92);
+  --nv-surface-hover: #f1f5f9;
+  --nv-surface-strong: #f8fafc;
+  --nv-border: rgba(15, 23, 42, 0.12);
+  --nv-border-subtle: rgba(15, 23, 42, 0.08);
+  --nv-border-faint: rgba(15, 23, 42, 0.1);
+  --nv-text: #0f172a;
+  --nv-text-muted: rgba(15, 23, 42, 0.55);
+  --nv-text-subtle: rgba(15, 23, 42, 0.45);
+  --nv-text-secondary: rgba(15, 23, 42, 0.7);
+  --nv-text-body: rgba(15, 23, 42, 0.85);
+  --nv-text-faint: rgba(15, 23, 42, 0.5);
+  --nv-text-soft: rgba(15, 23, 42, 0.6);
+  --nv-input-bg: #ffffff;
+  --nv-overlay: rgba(15, 23, 42, 0.35);
+  --nv-tooltip-bg: #ffffff;
+  --nv-tooltip-border: rgba(15, 23, 42, 0.12);
+  --nv-hero-preview-from: rgba(255, 255, 255, 0.98);
+  --nv-hero-preview-to: rgba(241, 245, 249, 0.95);
+  --nv-grid-line: rgba(15, 23, 42, 0.07);
+  --nv-chart-axis: rgba(15, 23, 42, 0.45);
+  --nv-chart-grid: rgba(15, 23, 42, 0.08);
+  --nv-nav-hover: rgba(15, 23, 42, 0.05);
+  --nv-shadow-card: 0 12px 40px rgba(15, 23, 42, 0.08);
+  --nv-shadow-stat: 0 12px 40px rgba(79, 142, 247, 0.15);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Hero background grid + animated headline gradient */
+.hero-grid {
+  background-image:
+    linear-gradient(var(--nv-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--nv-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, black 20%, transparent 72%);
+}
+
+.hero-gradient-text {
+  animation: hero-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes hero-shimmer {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.feature-card:hover .feature-card-icon {
+  filter: drop-shadow(0 0 14px rgba(var(--accent-rgb), 0.55));
+}
+
+.hero-preview-card {
+  background: linear-gradient(
+    to bottom,
+    var(--nv-hero-preview-from),
+    var(--nv-hero-preview-to)
+  );
+}
+
+/* Smooth theme transition on key surfaces */
+body,
+.theme-transition {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
