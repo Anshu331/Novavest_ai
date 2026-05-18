@@ -8,6 +8,13 @@ import { syncAdminRole } from "@/lib/admin-access";
 import { seedUserPortfolio } from "@/lib/seed-portfolio";
 
 export async function POST(req: NextRequest) {
+  if (!process.env.JWT_SECRET) {
+    return NextResponse.json(
+      { error: "Server misconfigured: JWT_SECRET is missing" },
+      { status: 500 }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = registerSchema.safeParse(body);

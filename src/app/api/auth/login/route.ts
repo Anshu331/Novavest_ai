@@ -7,6 +7,13 @@ import { signToken, TOKEN_COOKIE } from "@/lib/auth";
 import { syncAdminRole } from "@/lib/admin-access";
 
 export async function POST(req: NextRequest) {
+  if (!process.env.JWT_SECRET) {
+    return NextResponse.json(
+      { error: "Server misconfigured: JWT_SECRET is missing" },
+      { status: 500 }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = loginSchema.safeParse(body);
