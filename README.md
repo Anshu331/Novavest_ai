@@ -21,7 +21,6 @@ AI-powered wealth management platform for modern investors. Portfolio analytics,
 - [Database schema](#database-schema)
 - [Authentication](#authentication)
 - [Theming](#theming)
-- [Deployment](#deployment)
 - [Troubleshooting](#troubleshooting)
 - [Tradeoffs & assumptions](#tradeoffs--assumptions)
 - [Future improvements](#future-improvements)
@@ -444,19 +443,7 @@ sequenceDiagram
 
 ---
 
-## Deployment
 
-### Vercel (recommended)
-
-1. Push the repo to GitHub.
-2. Import the project in [Vercel](https://vercel.com).
-3. Set root directory to `novavest-ai` if the repo is a monorepo.
-4. Add all environment variables from `.env.example`.
-5. Deploy.
-
-```bash
-npx vercel --prod
-```
 
 Ensure **MongoDB Atlas** allows Vercel IPs (or `0.0.0.0/0` for testing).
 
